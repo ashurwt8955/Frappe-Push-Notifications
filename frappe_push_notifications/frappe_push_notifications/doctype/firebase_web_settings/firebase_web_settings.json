@@ -1,0 +1,81 @@
+{
+    "actions": [],
+    "allow_rename": 0,
+    "creation": "2025-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "enabled",
+        "api_key",
+        "auth_domain",
+        "project_id",
+        "storage_bucket",
+        "messaging_sender_id",
+        "app_id",
+        "vapid_key"
+    ],
+    "fields": [
+        {
+            "fieldname": "enabled",
+            "fieldtype": "Check",
+            "label": "Enable Web Notifications"
+        },
+        {
+            "fieldname": "api_key",
+            "fieldtype": "Data",
+            "label": "API Key"
+        },
+        {
+            "fieldname": "auth_domain",
+            "fieldtype": "Data",
+            "label": "Auth Domain"
+        },
+        {
+            "fieldname": "project_id",
+            "fieldtype": "Data",
+            "label": "Project ID"
+        },
+        {
+            "fieldname": "storage_bucket",
+            "fieldtype": "Data",
+            "label": "Storage Bucket"
+        },
+        {
+            "fieldname": "messaging_sender_id",
+            "fieldtype": "Data",
+            "label": "Messaging Sender ID"
+        },
+        {
+            "fieldname": "app_id",
+            "fieldtype": "Data",
+            "label": "App ID"
+        },
+        {
+            "fieldname": "vapid_key",
+            "fieldtype": "Data",
+            "label": "VAPID Key"
+        }
+    ],
+    "issingle": 1,
+    "links": [],
+    "modified": "2025-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Frappe Push Notifications",
+    "name": "Firebase Web Settings",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": []
+}

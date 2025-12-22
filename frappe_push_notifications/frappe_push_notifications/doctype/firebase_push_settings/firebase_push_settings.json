@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "creation": "2025-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "enable_comment_notification",
+  "enable_assignment_notification",
+  "enable_workflow_notification",
+  "service_account_section",
+  "project_id",
+  "private_key",
+  "client_email",
+  "client_id",
+  "auth_uri",
+  "token_uri",
+  "auth_provider_x509_cert_url",
+  "client_x509_cert_url",
+  "universe_domain"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "service_account_section",
+   "fieldtype": "Section Break",
+   "label": "Service Account Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_comment_notification",
+   "fieldtype": "Check",
+   "label": "Enable Comment Notifications"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_assignment_notification",
+   "fieldtype": "Check",
+   "label": "Enable Assignment Notifications"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_workflow_notification",
+   "fieldtype": "Check",
+   "label": "Enable Workflow Notifications"
+  },
+  {
+   "fieldname": "project_id",
+   "fieldtype": "Data",
+   "label": "Project ID"
+  },
+  {
+   "fieldname": "private_key",
+   "fieldtype": "Long Text",
+   "label": "Private Key"
+  },
+  {
+   "fieldname": "client_email",
+   "fieldtype": "Data",
+   "label": "Client Email"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "auth_uri",
+   "fieldtype": "Data",
+   "label": "Auth URI"
+  },
+  {
+   "fieldname": "token_uri",
+   "fieldtype": "Data",
+   "label": "Token URI"
+  },
+  {
+   "fieldname": "auth_provider_x509_cert_url",
+   "fieldtype": "Data",
+   "label": "Auth Provider X509 Cert URL"
+  },
+  {
+   "fieldname": "client_x509_cert_url",
+   "fieldtype": "Data",
+   "label": "Client X509 Cert URL"
+  },
+  {
+   "fieldname": "universe_domain",
+   "fieldtype": "Data",
+   "label": "Universe Domain"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-12-17 17:20:09.033578",
+ "modified_by": "asha@eternaltechs.in",
+ "module": "Frappe Push Notifications",
+ "name": "Firebase Push Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
