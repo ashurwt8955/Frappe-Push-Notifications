@@ -1,11 +1,11 @@
 frappe.provide("frappe_push_notifications");
 
-console.log("Frappe Push Notifications Script Loaded");
-console.log("Config from boot:", frappe.boot.firebase_push_settings);
+// console.log("Frappe Push Notifications Script Loaded");
+// console.log("Config from boot:", frappe.boot.firebase_push_settings);
 
 frappe_push_notifications.init = function () {
     if (!frappe.boot.firebase_push_settings || !frappe.boot.firebase_push_settings.enabled) {
-        console.log("Frappe Push Notifications: Disabled or Config Missing");
+        // console.log("Frappe Push Notifications: Disabled or Config Missing");
         return;
     }
 
@@ -42,25 +42,25 @@ frappe_push_notifications.initialize_firebase = function (config) {
         // Request Permission
         Notification.requestPermission().then((permission) => {
             if (permission === 'granted') {
-                console.log('Notification permission granted.');
+                // console.log('Notification permission granted.');
                 return messaging.getToken({ vapidKey: config.vapid_key }); // Optional: VAPID key if used
             } else {
-                console.log('Unable to get permission to notify.');
+                // console.log('Unable to get permission to notify.');
             }
         }).then((currentToken) => {
             if (currentToken) {
-                console.log('FCM Token:', currentToken);
+                // console.log('FCM Token:', currentToken);
                 frappe_push_notifications.register_token(currentToken);
             } else {
-                console.log('No registration token available. Request permission to generate one.');
+                // console.log('No registration token available. Request permission to generate one.');
             }
         }).catch((err) => {
-            console.log('An error occurred while retrieving token. ', err);
+            // console.log('An error occurred while retrieving token. ', err);
         });
 
         // Handle incoming messages
         messaging.onMessage((payload) => {
-            console.log('Message received. ', payload);
+            // console.log('Message received. ', payload);
 
             // Show Frappe Alert
             frappe.show_alert({
@@ -80,7 +80,7 @@ frappe_push_notifications.initialize_firebase = function (config) {
         });
 
     } catch (e) {
-        console.error("Firebase Init Error", e);
+        // console.error("Firebase Init Error", e);
     }
 };
 
@@ -93,7 +93,7 @@ frappe_push_notifications.register_token = function (token) {
         },
         callback: function (r) {
             if (!r.exc) {
-                console.log("Device Token Registered via Web");
+                // console.log("Device Token Registered via Web");
             }
         }
     });

@@ -72,7 +72,7 @@ def send_push_notification(user=None, device_token=None, title="", body="", data
 		access_token = get_access_token()
 		project_id = get_project_id()
 	except Exception as e:
-		frappe.log_error(f"FCM Auth Error: {str(e)}")
+		# frappe.log_error(f"FCM Auth Error: {str(e)}")
 		return {"status": "error", "message": str(e)}
 
 	url = f"https://fcm.googleapis.com/v1/projects/{project_id}/messages:send"
