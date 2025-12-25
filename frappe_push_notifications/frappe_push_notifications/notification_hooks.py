@@ -43,6 +43,6 @@ def on_notification_log_insert(doc, method):
                 "notification_log": doc.name
             }
         )
-        frappe.logger().info(f"Push notification sent for Notification Log: {doc.name}")
+        # frappe.logger().info(f"Push notification sent for Notification Log: {doc.name}")
     except Exception as e:
-        frappe.logger().error(f"Failed to send push notification for Notification Log {doc.name}: {str(e)}")
+        # frappe.logger().error(f"Failed to send push notification for Notification Log {doc.name}: {str(e)}")

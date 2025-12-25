@@ -95,23 +95,23 @@ def extend_boot_session(bootinfo):
 	Pass Firebase config to frontend.
 	"""
 	import frappe
-	print("="*70)
-	print("extend_boot_session CALLED!")
-	print("="*70)
-	frappe.logger().info("extend_boot_session called!")
+	# print("="*70)
+	# print("extend_boot_session CALLED!")
+	# print("="*70)
+	# frappe.logger().info("extend_boot_session called!")
 	
 	try:
 		if not frappe.db.exists("DocType", "Firebase Web Settings"):
-			print("Firebase Web Settings DocType does not exist")
-			frappe.logger().warning("Firebase Web Settings DocType does not exist")
+			# print("Firebase Web Settings DocType does not exist")
+			# frappe.logger().warning("Firebase Web Settings DocType does not exist")
 			return
 
 		settings = frappe.get_single("Firebase Web Settings")
-		print(f"Settings loaded. Enabled: {settings.enabled}")
+		# print(f"Settings loaded. Enabled: {settings.enabled}")
 		
 		if not settings or not settings.enabled:
-			print(f"Settings disabled or not found")
-			frappe.logger().info(f"Firebase Web Settings disabled or not found. Enabled: {settings.enabled if settings else 'N/A'}")
+			# print(f"Settings disabled or not found")
+			# frappe.logger().info(f"Firebase Web Settings disabled or not found. Enabled: {settings.enabled if settings else 'N/A'}")
 			bootinfo.firebase_push_settings = {"enabled": False}
 			return
 
@@ -125,13 +125,13 @@ def extend_boot_session(bootinfo):
 			"app_id": settings.app_id,
 			"vapid_key": settings.vapid_key if hasattr(settings, 'vapid_key') else None
 		}
-		print("Firebase settings added to bootinfo successfully!")
-		print(f"bootinfo.firebase_push_settings = {bootinfo.firebase_push_settings}")
-		frappe.logger().info(f"Firebase settings added to bootinfo successfully")
+		# print("Firebase settings added to bootinfo successfully!")
+		# print(f"bootinfo.firebase_push_settings = {bootinfo.firebase_push_settings}")
+		# frappe.logger().info(f"Firebase settings added to bootinfo successfully")
 	except Exception as e:
-		print(f"ERROR in extend_boot_session: {str(e)}")
-		frappe.logger().error(f"Error in extend_boot_session: {str(e)}")
+		# print(f"ERROR in extend_boot_session: {str(e)}")
+		# frappe.logger().error(f"Error in extend_boot_session: {str(e)}")
 		import traceback
-		traceback.print_exc()
-		frappe.logger().error(traceback.format_exc())
+		# traceback.print_exc()
+		# frappe.logger().error(traceback.format_exc())
 		bootinfo.firebase_push_settings = {"enabled": False}
